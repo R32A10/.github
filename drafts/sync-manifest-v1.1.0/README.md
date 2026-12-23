@@ -4,8 +4,8 @@ This directory contains a **proposal only**. It does not replace the active root
 
 ## Contents
 
-- `schema.json`: Draft 2020-12 schema with conditional approval requirements and portable relative-path constraints.
-- `validate_manifest.py`: Runtime validation for rules that are awkward or unsuitable to express in JSON Schema, including case-insensitive duplicate repository detection and duplicate/overlapping managed target paths within each repository.
+- `schema.json`: Draft 2020-12 schema with conditional approval requirements and baseline relative-path constraints.
+- `validate_manifest.py`: Runtime validation for case-insensitive duplicate repositories, duplicate/overlapping managed target paths, and portable path-segment safety. It rejects traversal, absolute paths, ambiguous separators, Windows reserved device names, trailing dots/spaces in any segment, and `.git` metadata paths.
 - `test_validate_manifest.py`: Positive and negative regression tests.
 
 ## Run locally
