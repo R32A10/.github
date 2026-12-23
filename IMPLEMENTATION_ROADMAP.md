@@ -1,12 +1,12 @@
 # Central GitHub Standards Implementation Roadmap
 
-**Current release:** 0.2.0 proposal  
+**Current release:** 0.3.0  
 **Current state:** central baseline registered; synchronization not implemented.
 
 ## Stage 0 — Establish the central repository
 - [x] Create public R32A10/.github repository.
 - [x] Register initial governance documents.
-- [x] Verify the ten initial documents through GitHub reads.
+- [x] Verify the initial documents through GitHub reads.
 - [x] Review the initial documents for structural gaps.
 - [ ] Complete formal consistency and security review.
 - [ ] Lock the initial governance baseline after all review criteria pass.
@@ -20,9 +20,11 @@
 - [ ] Resolve the first pilot and managed-file scope.
 
 ## Stage 2 — Define the synchronization manifest
-- [ ] Define and validate a manifest schema.
-- [ ] Define exact path ownership and exclusions.
-- [ ] Define conflict detection and stop conditions.
+- [x] Draft a strict JSON Schema for explicit target and path allowlisting.
+- [x] Create an empty manifest; no target is enrolled.
+- [ ] Validate the schema against positive and negative test cases.
+- [ ] Define exact path ownership and exclusions for the pilot.
+- [ ] Define conflict detection and stop conditions in the implementation.
 - [ ] Define version compatibility and migration behavior.
 - [ ] Define dry-run output and audit records.
 
