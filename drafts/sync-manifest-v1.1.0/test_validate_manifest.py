@@ -1,0 +1,124 @@
+import copy
+import json
+import unittest
+from pathlib import Path
+
+from validate_manifest import validate_manifest_data
+
+
+ROOT = Path(__file__).parent
+SCHEMA = json.loads((ROOT / "schema.json").read_text(encoding="utf-8"))
+
+
+def draft_target():
+    return {
+        "repository": "R32A10/BaziSazi",
+        "enrollment_state": "draft",
+        "approval": {
+            "status": "pending",
+            "approved_by": None,
+            "approved_at": None,
+            "approval_reference": None
+        },
+        "managed_paths": [{
+            "source_path": "GLOBAL_RULES.md",
+            "target_path": ".github/GLOBAL_RULES.md",
+            "mode": "copy"
+        }],
+        "exclusions": [],
+        "conflict_policy": "stop_and_require_review",
+        "deletion_policy": "never_automatic",
+        "last_applied": None
+    }
+
+
+def manifest(*targets):
+    return {
+        "schema_version": "1.1.0",
+        "central_standards_version": "0.3.0",
+        "targets": list(targets)
+    }
+
+
+class ManifestValidationTests(unittest.TestCase):
+    def assert_valid(self, value):
+        self.assertEqual(validate_manifest_data(value, SCHEMA), [])
+
+    def assert_invalid(self, value):
+        self.assertNotEqual(validate_manifest_data(value, SCHEMA), [])
+
+    def test_empty_manifest_is_valid(self):
+        self.assert_valid(manifest())
+
+    def test_valid_draft_target(self):
+        self.assert_valid(manifest(draft_target()))
+
+    def test_valid_approved_target(self):
+        target = draft_target()
+        target["enrollment_state"] = "approved"
+        target["approval"] = {
+            "status": "approved",
+            "approved_by": "R32A10",
+            "approved_at": "2026-12-23T12:00:00Z",
+            "approval_reference": "owner-approval-1"
+        }
+        self.assert_valid(manifest(target))
+
+    def test_enrolled_pending_approval_is_rejected(self):
+        target = draft_target()
+        target["enrollment_state"] = "enrolled"
+        self.assert_invalid(manifest(target))
+
+    def test_approved_state_requires_complete_evidence(self):
+        target = draft_target()
+        target["enrollment_state"] = "approved"
+        target["approval"]["status"] = "approved"
+        self.assert_invalid(manifest(target))
+
+    def test_path_traversal_is_rejected(self):
+        target = draft_target()
+        target["managed_paths"][0]["source_path"] = "../secret"
+        self.assert_invalid(manifest(target))
+
+    def test_absolute_and_windows_paths_are_rejected(self):
+        target = draft_target()
+        target["managed_paths"][0]["target_path"] = "/tmp/out"
+        self.assert_invalid(manifest(target))
+        target["managed_paths"][0]["target_path"] = "C:/temp/out"
+        self.assert_invalid(manifest(target))
+
+    def test_duplicate_repository_is_rejected_case_insensitively(self):
+        first = draft_target()
+        second = copy.deepcopy(first)
+        second["repository"] = "r32a10/bazisasi"
+        self.assert_invalid(manifest(first, second))
+
+    def test_duplicate_and_overlapping_target_paths_are_rejected(self):
+        target = draft_target()
+        target["managed_paths"].append({
+            "source_path": "other.md",
+            "target_path": ".github/GLOBAL_RULES.md/child.md",
+            "mode": "copy"
+        })
+        self.assert_invalid(manifest(target))
+
+    def test_same_path_in_different_repositories_is_allowed(self):
+        first = draft_target()
+        second = copy.deepcopy(first)
+        second["repository"] = "R32A10/AnotherRepo"
+        self.assert_valid(manifest(first, second))
+
+    def test_malformed_datetime_is_rejected(self):
+        target = draft_target()
+        target["enrollment_state"] = "approved"
+        target["approval"] = {
+            "status": "approved",
+            "approved_by": "R32A10",
+            "approved_at": "yesterday",
+            "approval_reference": "owner-approval-1"
+        }
+        self.assert_invalid(manifest(target))
+
+
+if __name__ == "__main__":
+    unittest.main()
