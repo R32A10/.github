@@ -63,7 +63,7 @@ def validate_manifest_data(manifest: dict, schema: dict) -> list[str]:
             errors.append(f"targets[{index}]: duplicate repository {repository!r}")
         seen_repositories.add(repository_key)
 
-        # Validate every path segment, including exclusion patterns.
+        # Validate managed paths and exclusion patterns under their respective rules.
         for path_index, managed in enumerate(target["managed_paths"]):
             for field in ("source_path", "target_path"):
                 path = managed[field]
