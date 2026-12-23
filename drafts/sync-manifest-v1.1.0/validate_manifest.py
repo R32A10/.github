@@ -32,6 +32,15 @@ def _safe_repository_path(value: str) -> bool:
     return True
 
 
+def _safe_repository_identifier(value: str) -> bool:
+    """Reject malformed owner/repository identifiers before any API/path use."""
+    parts = value.split("/")
+    return (
+        len(parts) == 2
+        and all(part not in ("", ".", "..") and not part.endswith(".") for part in parts)
+    )
+
+
 def validate_manifest_data(manifest: dict, schema: dict) -> list[str]:
     errors: list[str] = []
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -44,12 +53,17 @@ def validate_manifest_data(manifest: dict, schema: dict) -> list[str]:
 
     seen_repositories: set[str] = set()
     for index, target in enumerate(manifest["targets"]):
-        repository_key = target["repository"].casefold()
+        repository = target["repository"]
+        if not _safe_repository_identifier(repository):
+            errors.append(
+                f"targets[{index}].repository: unsafe owner/repository identifier {repository!r}"
+            )
+        repository_key = repository.casefold()
         if repository_key in seen_repositories:
-            errors.append(f"targets[{index}]: duplicate repository {target['repository']!r}")
+            errors.append(f"targets[{index}]: duplicate repository {repository!r}")
         seen_repositories.add(repository_key)
 
-        # Validate every path segment, not only the complete path string.
+        # Validate every path segment, including exclusion patterns.
         for path_index, managed in enumerate(target["managed_paths"]):
             for field in ("source_path", "target_path"):
                 path = managed[field]
@@ -58,6 +72,13 @@ def validate_manifest_data(manifest: dict, schema: dict) -> list[str]:
                         f"targets[{index}].managed_paths[{path_index}].{field}: "
                         f"unsafe repository-relative path {path!r}"
                     )
+
+        for exclusion_index, exclusion in enumerate(target["exclusions"]):
+            if not _safe_repository_path(exclusion):
+                errors.append(
+                    f"targets[{index}].exclusions[{exclusion_index}]: "
+                    f"unsafe repository-relative exclusion pattern {exclusion!r}"
+                )
 
         # Paths are compared only within the same repository.
         seen_target_paths: list[tuple[str, str]] = []
