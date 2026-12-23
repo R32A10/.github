@@ -30,10 +30,12 @@ This repository does not replace project roadmaps, requirements, architecture, r
 - [Initial standards audit](AUDIT_REPORT.md)
 - [Synchronization design proposal](SYNC_DESIGN.md)
 - [Implementation roadmap](IMPLEMENTATION_ROADMAP.md)
+- [Manifest schema](SYNC_MANIFEST_SCHEMA.json)
+- [Synchronization manifest](SYNC_MANIFEST.json)
 - [Version](VERSION.md)
 - [Changelog](CHANGELOG.md)
 
 ## Current status
-Central standards version 0.2.0 is registered as a design proposal. No other repository is enrolled in synchronization. Adoption and implementation require explicit review and approval.
+Central standards version 0.3.0 is registered. The manifest is empty, so no repository is enrolled. Synchronization has not been implemented. Adoption and implementation require explicit review and approval.
 
 Draft is not approved. Registered is not automatically locked. Lock is permitted only after all acceptance criteria and required evidence are complete.
