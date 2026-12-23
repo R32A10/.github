@@ -1,8 +1,8 @@
 # Central Standards Version
 
-- Version: 0.1.0
-- Status: Initial registered baseline; not declared locked.
-- Release type: Initial publication.
+- Version: 0.2.0
+- Status: Registered design proposal; not declared locked.
+- Release type: Minor documentation and architecture update.
 - Compatibility: No target repository is enrolled for synchronization.
 - Date: 2026-12-23
 
