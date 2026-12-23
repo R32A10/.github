@@ -2,6 +2,15 @@
 
 All notable changes to the central R32A10 GitHub standards are recorded here.
 
+## [0.3.0] - 2026-12-23
+### Added
+- Draft JSON Schema for explicit synchronization target and path allowlisting.
+- Empty synchronization manifest; no repositories are enrolled.
+
+### Clarified
+- Manifest creation does not authorize or enroll any target repository.
+- Schema syntax has been checked as JSON; formal JSON Schema validation and test cases remain pending.
+
 ## [0.2.0] - 2026-12-23
 ### Added
 - Initial standards audit and gap report.
