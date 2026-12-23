@@ -1,6 +1,6 @@
 # Draft 1.1.0 Validation Results
 
-**Status:** Candidate validation evidence is partial; the latest 19-test suite and updated validator still require execution against the exact branch files. Owner review and acceptance are also required.  
+**Status:** Exact-branch local validation completed successfully for the current 19-test suite. Owner review and acceptance are still required.  
 **Schema dialect:** JSON Schema Draft 2020-12  
 **Validator dependency previously used:** Python `jsonschema` 4.26.0 with `FormatChecker` enabled  
 **Execution:** Local/manual; no GitHub Actions workflow was added or run.
@@ -23,7 +23,25 @@ At an earlier candidate revision, before the latest repository-identifier, exclu
 - Malformed approval date-time: rejected.
 - Earlier regression run: **15 tests passed; 0 failures.** This result applies only to that earlier revision.
 
-## Latest changes — execution pending
+## Latest revision — exact-branch validation completed
+
+The exact current branch files were fetched from GitHub and copied byte-for-byte into an isolated local test directory. Their Git blob hashes were recomputed locally and matched the GitHub blob SHAs:
+
+- `schema.json`: `3afe64bdd4da7d8f6a70a01fc090b474530b746c`
+- `validate_manifest.py`: `7ce08f330ffb3e0bb39e0bdaf21a6617680003c9`
+- `test_validate_manifest.py`: `2342f2535a4f71911ba63cda5af5548df9bd3f75`
+
+Executed against those hash-matched files:
+
+- `python -m unittest -v`: **19 tests passed; 0 failures**.
+- `Draft202012Validator.check_schema`: PASS.
+- Empty 1.1.0 manifest validated with `FormatChecker`: PASS.
+- CLI smoke test `python validate_manifest.py schema.json empty-manifest.json`: PASS.
+- No GitHub Actions workflow was added or run.
+
+These results apply to the exact file revisions identified by the blob SHAs above. The test run does not validate GitHub API integration, repository write behavior, symlink resolution, or a live synchronization operation.
+
+## Earlier revisions — historical evidence
 
 The candidate was subsequently extended to:
 
@@ -33,7 +51,7 @@ The candidate was subsequently extended to:
 - Preserve glob syntax for exclusion patterns, subject to the validator's path-safety checks.
 - Add four regression test methods across the successive revisions for repository identifiers, exclusion patterns, literal managed paths, and accepted safe exclusion globs.
 
-The current suite contains **19 test methods**. **The latest 19-test suite and updated validator have not been executed against the exact current branch files.** A prior attempt using manually reconstructed copies is not accepted as exact-branch test evidence because the reconstructed file blob SHAs did not match GitHub's branch blobs. Do not treat the earlier 15-test result as verification of this latest revision.
+The earlier 15-test run applies only to its earlier revision and is retained as historical evidence, not as the current result.
 
 Re-run from this directory:
 
