@@ -90,17 +90,25 @@ class ManifestValidationTests(unittest.TestCase):
     def test_duplicate_repository_is_rejected_case_insensitively(self):
         first = draft_target()
         second = copy.deepcopy(first)
-        second["repository"] = "r32a10/bazisasi"
+        second["repository"] = "r32a10/bazisazi"
         self.assert_invalid(manifest(first, second))
 
     def test_duplicate_and_overlapping_target_paths_are_rejected(self):
-        target = draft_target()
-        target["managed_paths"].append({
+        duplicate = draft_target()
+        duplicate["managed_paths"].append({
+            "source_path": "other.md",
+            "target_path": ".github/GLOBAL_RULES.md",
+            "mode": "copy"
+        })
+        self.assert_invalid(manifest(duplicate))
+
+        overlapping = draft_target()
+        overlapping["managed_paths"].append({
             "source_path": "other.md",
             "target_path": ".github/GLOBAL_RULES.md/child.md",
             "mode": "copy"
         })
-        self.assert_invalid(manifest(target))
+        self.assert_invalid(manifest(overlapping))
 
     def test_same_path_in_different_repositories_is_allowed(self):
         first = draft_target()
