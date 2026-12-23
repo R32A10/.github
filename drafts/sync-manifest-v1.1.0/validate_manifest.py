@@ -3,9 +3,33 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
+
+
+_WINDOWS_RESERVED = re.compile(
+    r"^(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|COM[1-9]|LPT[1-9])(?:\..*)?$",
+    re.IGNORECASE,
+)
+
+
+def _safe_repository_path(value: str) -> bool:
+    """Accept only unambiguous, portable, repository-relative POSIX paths."""
+    if not value or value.startswith("/") or "\\" in value or ":" in value:
+        return False
+    if any(ord(char) < 32 or ord(char) == 127 for char in value):
+        return False
+    segments = value.split("/")
+    if any(segment in ("", ".", "..") for segment in segments):
+        return False
+    for segment in segments:
+        if segment.endswith((".", " ")):
+            return False
+        if segment.casefold() == ".git" or _WINDOWS_RESERVED.fullmatch(segment):
+            return False
+    return True
 
 
 def validate_manifest_data(manifest: dict, schema: dict) -> list[str]:
@@ -24,6 +48,16 @@ def validate_manifest_data(manifest: dict, schema: dict) -> list[str]:
         if repository_key in seen_repositories:
             errors.append(f"targets[{index}]: duplicate repository {target['repository']!r}")
         seen_repositories.add(repository_key)
+
+        # Validate every path segment, not only the complete path string.
+        for path_index, managed in enumerate(target["managed_paths"]):
+            for field in ("source_path", "target_path"):
+                path = managed[field]
+                if not _safe_repository_path(path):
+                    errors.append(
+                        f"targets[{index}].managed_paths[{path_index}].{field}: "
+                        f"unsafe repository-relative path {path!r}"
+                    )
 
         # Paths are compared only within the same repository.
         seen_target_paths: list[tuple[str, str]] = []
