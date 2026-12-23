@@ -67,6 +67,12 @@ def validate_manifest_data(manifest: dict, schema: dict) -> list[str]:
         for path_index, managed in enumerate(target["managed_paths"]):
             for field in ("source_path", "target_path"):
                 path = managed[field]
+                if any(char in path for char in "*?[]"):
+                    errors.append(
+                        f"targets[{index}].managed_paths[{path_index}].{field}: "
+                        f"wildcards are not allowed in managed paths {path!r}"
+                    )
+                    continue
                 if not _safe_repository_path(path):
                     errors.append(
                         f"targets[{index}].managed_paths[{path_index}].{field}: "
