@@ -28,6 +28,7 @@ This repository does not replace project roadmaps, requirements, architecture, r
 - [Synchronization policy](SYNC_POLICY.md)
 - [GitHub special repository behavior](GITHUB_REPOSITORY_BEHAVIOR.md)
 - [Initial standards audit](AUDIT_REPORT.md)
+- [Central repository security review](SECURITY_REVIEW_2026-12-23.md)
 - [Synchronization design proposal](SYNC_DESIGN.md)
 - [Implementation roadmap](IMPLEMENTATION_ROADMAP.md)
 - [Manifest schema](SYNC_MANIFEST_SCHEMA.json)

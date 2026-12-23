@@ -9,7 +9,8 @@ All notable changes to the central R32A10 GitHub standards are recorded here.
 
 ### Clarified
 - Manifest creation does not authorize or enroll any target repository.
-- Schema syntax has been checked as JSON; formal JSON Schema validation and test cases remain pending.
+- JSON Schema Draft 2020-12 meta-schema validation and positive/negative test cases were executed; four authorization/path/uniqueness gaps were identified, so schema 1.0.0 remains unaccepted.
+- A hardened schema 1.1.0 candidate and regression tests are under separate draft review; the active root schema and manifest remain unchanged.
 
 ## [0.2.0] - 2026-12-23
 ### Added
