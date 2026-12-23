@@ -127,6 +127,32 @@ class ManifestValidationTests(unittest.TestCase):
         }
         self.assert_invalid(manifest(target))
 
+    def test_every_path_segment_rejects_trailing_dot_or_space(self):
+        for unsafe in ("folder./file.md", "folder /file.md", "folder/file."):
+            with self.subTest(path=unsafe):
+                target = draft_target()
+                target["managed_paths"][0]["target_path"] = unsafe
+                self.assert_invalid(manifest(target))
+
+    def test_windows_reserved_device_names_are_rejected(self):
+        for unsafe in ("CON/file.txt", "folder/NUL", "folder/COM1.log", "LPT9"):
+            with self.subTest(path=unsafe):
+                target = draft_target()
+                target["managed_paths"][0]["target_path"] = unsafe
+                self.assert_invalid(manifest(target))
+
+    def test_git_metadata_directory_is_rejected(self):
+        target = draft_target()
+        target["managed_paths"][0]["target_path"] = "folder/.GIT/config"
+        self.assert_invalid(manifest(target))
+
+    def test_repeated_and_trailing_separators_are_rejected(self):
+        for unsafe in ("folder//file.md", "folder/file.md/", "folder/./file.md"):
+            with self.subTest(path=unsafe):
+                target = draft_target()
+                target["managed_paths"][0]["target_path"] = unsafe
+                self.assert_invalid(manifest(target))
+
 
 if __name__ == "__main__":
     unittest.main()
