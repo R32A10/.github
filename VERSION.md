@@ -1,8 +1,8 @@
 # Central Standards Version
 
-- Version: 0.2.0
-- Status: Registered design proposal; not declared locked.
-- Release type: Minor documentation and architecture update.
+- Version: 0.3.0
+- Status: Registered manifest-schema draft; not declared locked.
+- Release type: Minor synchronization-governance addition.
 - Compatibility: No target repository is enrolled for synchronization.
 - Date: 2026-12-23
 
