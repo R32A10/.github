@@ -12,7 +12,9 @@
 - Valid draft and approved target acceptance: PASS.
 - Pending approval for enrolled target: rejected.
 - Incomplete approval evidence for approved target: rejected.
-- Path traversal, absolute paths, and Windows drive paths: rejected.
+- Path traversal, absolute paths, Windows drive paths, backslashes, repeated separators, and dot segments: rejected.
+- Unsafe path segments ending in dots/spaces: rejected, including when not the final segment.
+- Windows reserved device names and `.git` metadata paths: rejected.
 - Duplicate repository names, including case-only differences: rejected.
 - Duplicate and overlapping managed target paths within one repository: rejected.
 - Identical path names in separate repositories: accepted.
@@ -22,11 +24,11 @@
 
 `python -m unittest -v`
 
-**11 tests passed; 0 failures.**
+**15 tests passed; 0 failures.**
 
-CLI smoke test: an empty 1.1.0 manifest was accepted (exit 0); the active 1.0.0 manifest was rejected by the 1.1.0 draft schema (exit 1), as intended.
+CLI smoke test previously confirmed that an empty 1.1.0 manifest is accepted (exit 0) and the active 1.0.0 manifest is rejected by the 1.1.0 draft schema (exit 1), as intended. The expanded path-segment checks add four regression test methods.
 
-The test suite includes positive and negative cases. The validator performs repository uniqueness and path collision checks in addition to JSON Schema validation.
+The validator performs repository uniqueness, path collision, and portable path-segment checks in addition to JSON Schema validation.
 
 ## Remaining limits
 
