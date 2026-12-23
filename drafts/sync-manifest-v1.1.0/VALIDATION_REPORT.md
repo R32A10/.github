@@ -1,11 +1,13 @@
 # Draft 1.1.0 Validation Results
 
-**Status:** Draft validation passed; owner review and acceptance are still required.  
+**Status:** Candidate validation evidence is partial; the latest validator/test changes still require execution. Owner review and acceptance are also required.  
 **Schema dialect:** JSON Schema Draft 2020-12  
-**Validator:** Python `jsonschema` 4.26.0 with `FormatChecker` enabled  
+**Validator dependency previously used:** Python `jsonschema` 4.26.0 with `FormatChecker` enabled  
 **Execution:** Local/manual; no GitHub Actions workflow was added or run.
 
-## Checks completed
+## Previously executed checks
+
+At the earlier candidate revision, before the latest repository-identifier and exclusion-pattern checks were added:
 
 - Candidate schema meta-validation: PASS.
 - Empty manifest acceptance: PASS.
@@ -19,16 +21,24 @@
 - Duplicate and overlapping managed target paths within one repository: rejected.
 - Identical path names in separate repositories: accepted.
 - Malformed approval date-time: rejected.
+- Earlier regression run: **15 tests passed; 0 failures.**
 
-## Regression test result
+## Latest changes — execution pending
 
-`python -m unittest -v`
+The validator and test suite were subsequently extended to:
 
-**15 tests passed; 0 failures.**
+- Reject malformed owner/repository identifiers containing `.` or `..` path segments and trailing-dot segments.
+- Reject unsafe exclusion patterns, including traversal.
+- Add two regression test methods for these cases.
 
-CLI smoke test previously confirmed that an empty 1.1.0 manifest is accepted (exit 0) and the active 1.0.0 manifest is rejected by the 1.1.0 draft schema (exit 1), as intended. The expanded path-segment checks add four regression test methods.
+The current suite contains 17 test methods. **The latest 17-test suite and updated validator have not yet been executed in the available environment. Do not treat the earlier 15-test result as verification of this latest revision.** Re-run:
 
-The validator performs repository uniqueness, path collision, and portable path-segment checks in addition to JSON Schema validation.
+```sh
+python -m unittest -v
+python validate_manifest.py schema.json /path/to/manifest.json
+```
+
+CLI smoke test at the earlier revision confirmed that an empty 1.1.0 manifest is accepted (exit 0) and the active 1.0.0 manifest is rejected by the 1.1.0 draft schema (exit 1), as intended.
 
 ## Remaining limits
 
@@ -38,4 +48,4 @@ The validator performs repository uniqueness, path collision, and portable path-
 - Before a real file-application system exists, it must resolve paths against the target repository root, reject symlink escapes, re-read target state, stop on conflicts, and produce a reviewable diff before writing.
 - No sync execution, enrollment, CI workflow, token, GitHub App, or permission change was performed.
 
-**Acceptance:** Not yet accepted or locked. The draft must be reviewed before any migration or replacement of the active schema.
+**Acceptance:** Not accepted or locked. The latest candidate must pass its regression tests and receive separate owner review before any migration or replacement of the active schema.
