@@ -24,6 +24,8 @@
 
 **11 tests passed; 0 failures.**
 
+CLI smoke test: an empty 1.1.0 manifest was accepted (exit 0); the active 1.0.0 manifest was rejected by the 1.1.0 draft schema (exit 1), as intended.
+
 The test suite includes positive and negative cases. The validator performs repository uniqueness and path collision checks in addition to JSON Schema validation.
 
 ## Remaining limits
