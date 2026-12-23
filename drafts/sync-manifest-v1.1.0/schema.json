@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/R32A10/.github/blob/main/drafts/sync-manifest-v1.1.0/schema.json",
+  "title": "R32A10 Central Standards Synchronization Manifest",
+  "description": "Draft 1.1.0 schema with approval-state and portable relative-path constraints. Repository and path uniqueness are enforced by the companion validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "central_standards_version", "targets"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "central_standards_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["repository", "enrollment_state", "approval", "managed_paths", "exclusions", "conflict_policy", "deletion_policy", "last_applied"],
+        "properties": {
+          "repository": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"},
+          "enrollment_state": {"enum": ["draft", "approved", "enrolled", "suspended"]},
+          "approval": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status", "approved_by", "approved_at", "approval_reference"],
+            "properties": {
+              "status": {"enum": ["pending", "approved"]},
+              "approved_by": {"type": ["string", "null"], "minLength": 1},
+              "approved_at": {"type": ["string", "null"], "format": "date-time"},
+              "approval_reference": {"type": ["string", "null"], "minLength": 1}
+            }
+          },
+          "managed_paths": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source_path", "target_path", "mode"],
+              "properties": {
+                "source_path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)(?!.*:)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.\\.?(/|$))(?!.*\\/$)(?!.*[ .]$)(?!.*[\\u0000-\\u001F]).+$"},
+                "target_path": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:)(?!.*:)(?!.*\\\\)(?!.*//)(?!.*(?:^|/)\\.\\.?(/|$))(?!.*\\/$)(?!.*[ .]$)(?!.*[\\u0000-\\u001F]).+$"},
+                "mode": {"enum": ["copy", "reference"]}
+              }
+            }
+          },
+          "exclusions": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "conflict_policy": {"const": "stop_and_require_review"},
+          "deletion_policy": {"const": "never_automatic"},
+          "last_applied": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["central_version", "target_commit", "applied_at"],
+            "properties": {
+              "central_version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+              "target_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+              "applied_at": {"type": "string", "format": "date-time"}
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"enrollment_state": {"const": "draft"}}, "required": ["enrollment_state"]},
+            "then": {"properties": {"approval": {"properties": {
+              "status": {"const": "pending"},
+              "approved_by": {"type": "null"},
+              "approved_at": {"type": "null"},
+              "approval_reference": {"type": "null"}
+            }}}}
+          },
+          {
+            "if": {"properties": {"enrollment_state": {"enum": ["approved", "enrolled", "suspended"]}}, "required": ["enrollment_state"]},
+            "then": {"properties": {"approval": {"properties": {
+              "status": {"const": "approved"},
+              "approved_by": {"type": "string", "minLength": 1},
+              "approved_at": {"type": "string", "format": "date-time"},
+              "approval_reference": {"type": "string", "minLength": 1}
+            }}}}
+          }
+        ]
+      }
+    }
+  }
+}
