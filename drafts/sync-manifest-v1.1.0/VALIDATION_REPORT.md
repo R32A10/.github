@@ -1,13 +1,13 @@
 # Draft 1.1.0 Validation Results
 
-**Status:** Candidate validation evidence is partial; the latest validator/test changes still require execution. Owner review and acceptance are also required.  
+**Status:** Candidate validation evidence is partial; the latest 19-test suite and updated validator still require execution against the exact branch files. Owner review and acceptance are also required.  
 **Schema dialect:** JSON Schema Draft 2020-12  
 **Validator dependency previously used:** Python `jsonschema` 4.26.0 with `FormatChecker` enabled  
 **Execution:** Local/manual; no GitHub Actions workflow was added or run.
 
 ## Previously executed checks
 
-At the earlier candidate revision, before the latest repository-identifier and exclusion-pattern checks were added:
+At an earlier candidate revision, before the latest repository-identifier, exclusion-pattern, and managed-path wildcard checks:
 
 - Candidate schema meta-validation: PASS.
 - Empty manifest acceptance: PASS.
@@ -21,24 +21,26 @@ At the earlier candidate revision, before the latest repository-identifier and e
 - Duplicate and overlapping managed target paths within one repository: rejected.
 - Identical path names in separate repositories: accepted.
 - Malformed approval date-time: rejected.
-- Earlier regression run: **15 tests passed; 0 failures.**
+- Earlier regression run: **15 tests passed; 0 failures.** This result applies only to that earlier revision.
 
 ## Latest changes — execution pending
 
-The validator and test suite were subsequently extended to:
+The candidate was subsequently extended to:
 
 - Reject malformed owner/repository identifiers containing `.` or `..` path segments and trailing-dot segments.
 - Reject unsafe exclusion patterns, including traversal.
-- Add two regression test methods for these cases.
+- Require exact literal `source_path` and `target_path` values; wildcard metacharacters `*`, `?`, `[` and `]` are rejected both by the JSON Schema pattern and companion validator.
+- Preserve glob syntax for exclusion patterns, subject to the validator's path-safety checks.
+- Add four regression test methods across the successive revisions for repository identifiers, exclusion patterns, literal managed paths, and accepted safe exclusion globs.
 
-The current suite contains 17 test methods. **The latest 17-test suite and updated validator have not yet been executed in the available environment. Do not treat the earlier 15-test result as verification of this latest revision.** Re-run:
+The current suite contains **19 test methods**. **The latest 19-test suite and updated validator have not been executed against the exact current branch files.** A prior attempt using manually reconstructed copies is not accepted as exact-branch test evidence because the reconstructed file blob SHAs did not match GitHub's branch blobs. Do not treat the earlier 15-test result as verification of this latest revision.
+
+Re-run from this directory:
 
 ```sh
 python -m unittest -v
 python validate_manifest.py schema.json /path/to/manifest.json
 ```
-
-CLI smoke test at the earlier revision confirmed that an empty 1.1.0 manifest is accepted (exit 0) and the active 1.0.0 manifest is rejected by the 1.1.0 draft schema (exit 1), as intended.
 
 ## Remaining limits
 
@@ -48,4 +50,4 @@ CLI smoke test at the earlier revision confirmed that an empty 1.1.0 manifest is
 - Before a real file-application system exists, it must resolve paths against the target repository root, reject symlink escapes, re-read target state, stop on conflicts, and produce a reviewable diff before writing.
 - No sync execution, enrollment, CI workflow, token, GitHub App, or permission change was performed.
 
-**Acceptance:** Not accepted or locked. The latest candidate must pass its regression tests and receive separate owner review before any migration or replacement of the active schema.
+**Acceptance:** Not accepted or locked. The latest candidate must pass its exact-branch regression tests and receive separate owner review before any migration or replacement of the active schema.
