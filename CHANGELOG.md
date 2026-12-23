@@ -2,6 +2,18 @@
 
 All notable changes to the central R32A10 GitHub standards are recorded here.
 
+## [0.2.0] - 2026-12-23
+### Added
+- Initial standards audit and gap report.
+- Documentation of personal-account .github repository behavior.
+- Synchronization design proposal comparing native defaults, templates, manual copying, GitHub Apps, and PAT-based workflows.
+- Staged implementation roadmap with approval gates and pilot acceptance criteria.
+
+### Clarified
+- Account-level default community health files are not general-purpose file synchronization.
+- Adding supported default files may affect multiple owned repositories without modifying their Git histories.
+- No target repository is enrolled or changed by this release.
+
 ## [0.1.0] - 2026-12-23
 ### Added
 - Initial public central standards baseline.
