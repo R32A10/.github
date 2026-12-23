@@ -1,6 +1,6 @@
 # Central Standards Synchronization Policy
 
-**Status:** Design baseline only. No target repository is enrolled or synchronized by this publication.
+**Status:** Design baseline only. No target repository is enrolled or synchronized by this publication. No synchronization method has been formally selected or approved for implementation.
 
 ## Objective
 Distribute approved reusable standards while preserving each project's autonomy.
@@ -25,11 +25,20 @@ No wildcard ownership of a project's repository is permitted.
 ## Conflict handling
 Never overwrite a diverged target file without review. Preserve local changes. Report both source and target context. Require explicit resolution before applying conflicts. Deletion is a separate, explicitly approved operation.
 
-## Synchronization design
-Possible approaches include documentation links, manual copy, pull-request updates, or controlled automation. No approach is selected here. Compare security, permissions, maintenance, auditability, and cost before selection.
+## Synchronization method status
+**No execution method is selected or approved at this time.** The options and recommendations in `SYNC_DESIGN.md` are design guidance only, not implementation authorization.
+
+For clarity:
+- **Manual controlled copying** is the proposed low-cost, low-complexity approach for an initial limited pilot, provided each exact file and destination is reviewed and approved first.
+- **A GitHub App that proposes pull requests** is the preferred long-term candidate in the design proposal, subject to separate review of permissions, security, operating cost, maintenance, and rollback, followed by explicit owner approval.
+- **GitHub account-level default community health files** remain intentionally unused until their account-wide effects and supported file types have been reviewed and explicitly approved.
+- A template repository may help with future repository creation but does not synchronize existing repositories.
+- A personal access token in a central workflow is not recommended.
+
+These are recommendations for evaluation, not a selected or authorized implementation. The final method decision must be recorded separately after comparing security, permissions, maintenance, auditability, cost, and rollback.
 
 ## Versioning
 Every published standards set must have a version. Targets should record the adopted version. Updates must be reviewable and must not silently apply breaking changes.
 
 ## Current state
-This policy does not create an app, install an application, add secrets, create workflows, or modify any target repository. All seven existing R32A10 repositories remain untouched by this initial setup.
+This policy does not create an app, install an application, add secrets, create workflows, or modify any target repository. No repository is enrolled and no synchronization has been run. All seven existing R32A10 repositories remain outside central synchronization unless individually reviewed and explicitly approved.
