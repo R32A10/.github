@@ -26,10 +26,14 @@ This repository does not replace project roadmaps, requirements, architecture, r
 - [Actions policy](ACTIONS_POLICY.md)
 - [AI instructions](AI_INSTRUCTIONS.md)
 - [Synchronization policy](SYNC_POLICY.md)
+- [GitHub special repository behavior](GITHUB_REPOSITORY_BEHAVIOR.md)
+- [Initial standards audit](AUDIT_REPORT.md)
+- [Synchronization design proposal](SYNC_DESIGN.md)
+- [Implementation roadmap](IMPLEMENTATION_ROADMAP.md)
 - [Version](VERSION.md)
 - [Changelog](CHANGELOG.md)
 
 ## Current status
-Initial central publication. No other repository is enrolled in synchronization. Adoption and synchronization design require review and approval.
+Central standards version 0.2.0 is registered as a design proposal. No other repository is enrolled in synchronization. Adoption and implementation require explicit review and approval.
 
 Draft is not approved. Registered is not automatically locked. Lock is permitted only after all acceptance criteria and required evidence are complete.
