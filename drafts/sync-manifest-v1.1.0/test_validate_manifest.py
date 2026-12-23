@@ -93,6 +93,18 @@ class ManifestValidationTests(unittest.TestCase):
         second["repository"] = "r32a10/bazisazi"
         self.assert_invalid(manifest(first, second))
 
+    def test_malformed_repository_segments_are_rejected(self):
+        for unsafe in ("../repo", "owner/..", "owner/."):
+            with self.subTest(repository=unsafe):
+                target = draft_target()
+                target["repository"] = unsafe
+                self.assert_invalid(manifest(target))
+
+    def test_unsafe_exclusion_patterns_are_rejected(self):
+        target = draft_target()
+        target["exclusions"] = ["../private/**"]
+        self.assert_invalid(manifest(target))
+
     def test_duplicate_and_overlapping_target_paths_are_rejected(self):
         duplicate = draft_target()
         duplicate["managed_paths"].append({
