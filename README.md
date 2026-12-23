@@ -1,2 +1,35 @@
-# .github
-Central standards and governance for R32A10 repositories
+# R32A10 — Central GitHub Standards
+
+Public central reference for shared GitHub governance across repositories owned by R32A10.
+
+## Purpose
+- Define reusable standards for repository governance, documentation, security, automation, and AI-assisted work.
+- Provide a controlled basis for future synchronization.
+- Preserve the independence and authority of each project repository.
+
+## Boundaries
+This repository does not replace project roadmaps, requirements, architecture, release plans, secrets, or decision histories. Publication here does not authorize changes to other repositories.
+
+## Core safeguards
+1. Project repositories remain authoritative for project-specific matters.
+2. Central standards apply only within their declared scope and after approved adoption.
+3. No existing repository is modified merely because it belongs to R32A10.
+4. Never publish secrets, credentials, personal data, or private infrastructure details here.
+5. No paid service or chargeable action without explicit approval.
+6. Keep automation proportionate; avoid unnecessary builds and emulator runs.
+
+## Documents
+- [Global rules](GLOBAL_RULES.md)
+- [Change control](CHANGE_CONTROL.md)
+- [Security rules](SECURITY_RULES.md)
+- [GitHub workflow](GITHUB_WORKFLOW.md)
+- [Actions policy](ACTIONS_POLICY.md)
+- [AI instructions](AI_INSTRUCTIONS.md)
+- [Synchronization policy](SYNC_POLICY.md)
+- [Version](VERSION.md)
+- [Changelog](CHANGELOG.md)
+
+## Current status
+Initial central publication. No other repository is enrolled in synchronization. Adoption and synchronization design require review and approval.
+
+Draft is not approved. Registered is not automatically locked. Lock is permitted only after all acceptance criteria and required evidence are complete.
