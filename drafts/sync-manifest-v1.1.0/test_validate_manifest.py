@@ -113,10 +113,26 @@ class ManifestValidationTests(unittest.TestCase):
                     target["managed_paths"][0][field] = unsafe
                     self.assert_invalid(manifest(target))
 
-    def test_safe_exclusion_globs_remain_allowed(self):
+    def test_exclusions_must_be_literal_relative_paths(self):
         target = draft_target()
-        target["exclusions"] = ["docs/private/**", "*.secret"]
+        target["exclusions"] = ["docs/private", "notes/private.txt"]
         self.assert_valid(manifest(target))
+        for unsafe in ("docs/private/**", "*.secret", "docs/file?.md", "docs/[ab].md"):
+            with self.subTest(exclusion=unsafe):
+                target = draft_target()
+                target["exclusions"] = [unsafe]
+                self.assert_invalid(manifest(target))
+
+    def test_exclusions_may_not_overlap_managed_target_paths(self):
+        for exclusion in (
+            ".github/GLOBAL_RULES.md",
+            ".github",
+            ".github/GLOBAL_RULES.md/child",
+        ):
+            with self.subTest(exclusion=exclusion):
+                target = draft_target()
+                target["exclusions"] = [exclusion]
+                self.assert_invalid(manifest(target))
 
     def test_duplicate_and_overlapping_target_paths_are_rejected(self):
         duplicate = draft_target()
