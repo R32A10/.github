@@ -171,6 +171,26 @@ class ManifestValidationTests(unittest.TestCase):
         second["repository"] = "R32A10/AnotherRepo"
         self.assert_valid(manifest(first, second))
 
+    def test_last_applied_version_cannot_exceed_current_central_version(self):
+        target = draft_target()
+        target["last_applied"] = {
+            "central_version": "0.4.0",
+            "target_commit": "a" * 40,
+            "applied_at": "2026-12-23T12:00:00Z"
+        }
+        self.assert_invalid(manifest(target))
+
+    def test_last_applied_version_equal_to_or_older_than_current_is_valid(self):
+        for applied in ("0.3.0", "0.2.9"):
+            with self.subTest(applied_version=applied):
+                target = draft_target()
+                target["last_applied"] = {
+                    "central_version": applied,
+                    "target_commit": "a" * 40,
+                    "applied_at": "2026-12-23T12:00:00Z"
+                }
+                self.assert_valid(manifest(target))
+
     def test_malformed_datetime_is_rejected(self):
         target = draft_target()
         target["enrollment_state"] = "approved"
