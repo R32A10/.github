@@ -1,57 +1,42 @@
 # Draft 1.1.0 Validation Results
 
-**Status:** Exact-branch local validation completed successfully for the current 19-test suite. Owner review and acceptance are still required.  
+**Status:** Exact-branch local validation completed successfully for the current 20-test suite. Owner review and acceptance are still required.  
 **Schema dialect:** JSON Schema Draft 2020-12  
-**Validator dependency previously used:** Python `jsonschema` 4.26.0 with `FormatChecker` enabled  
+**Validator dependency:** Python `jsonschema` 4.26.0 with `FormatChecker` enabled  
 **Execution:** Local/manual; no GitHub Actions workflow was added or run.
-
-## Previously executed checks
-
-At an earlier candidate revision, before the latest repository-identifier, exclusion-pattern, and managed-path wildcard checks:
-
-- Candidate schema meta-validation: PASS.
-- Empty manifest acceptance: PASS.
-- Valid draft and approved target acceptance: PASS.
-- Pending approval for enrolled target: rejected.
-- Incomplete approval evidence for approved target: rejected.
-- Path traversal, absolute paths, Windows drive paths, backslashes, repeated separators, and dot segments: rejected.
-- Unsafe path segments ending in dots/spaces: rejected, including when not the final segment.
-- Windows reserved device names and `.git` metadata paths: rejected.
-- Duplicate repository names, including case-only differences: rejected.
-- Duplicate and overlapping managed target paths within one repository: rejected.
-- Identical path names in separate repositories: accepted.
-- Malformed approval date-time: rejected.
-- Earlier regression run: **15 tests passed; 0 failures.** This result applies only to that earlier revision.
 
 ## Latest revision — exact-branch validation completed
 
 The exact current branch files were fetched from GitHub and copied byte-for-byte into an isolated local test directory. Their Git blob hashes were recomputed locally and matched the GitHub blob SHAs:
 
-- `schema.json`: `3afe64bdd4da7d8f6a70a01fc090b474530b746c`
-- `validate_manifest.py`: `7ce08f330ffb3e0bb39e0bdaf21a6617680003c9`
-- `test_validate_manifest.py`: `2342f2535a4f71911ba63cda5af5548df9bd3f75`
+- `schema.json`: `99353bd1786021edfe086fcabffe2e4aea660dde`
+- `validate_manifest.py`: `c6653c7a562a68d1652f4cc0af45bb6ed04748f3`
+- `test_validate_manifest.py`: `7559ee238f4ec2e1e600b8775d7368fe72247413`
 
 Executed against those hash-matched files:
 
-- `python -m unittest -v`: **19 tests passed; 0 failures**.
-- `Draft202012Validator.check_schema`: PASS.
-- Empty 1.1.0 manifest validated with `FormatChecker`: PASS.
+- `python -m unittest -v`: **20 tests passed; 0 failures**.
+- Draft 2020-12 schema meta-validation: PASS.
+- Empty 1.1.0 manifest validation with `FormatChecker`: PASS.
 - CLI smoke test `python validate_manifest.py schema.json empty-manifest.json`: PASS.
 - No GitHub Actions workflow was added or run.
 
-These results apply to the exact file revisions identified by the blob SHAs above. The test run does not validate GitHub API integration, repository write behavior, symlink resolution, or a live synchronization operation.
+### Exclusion semantics hardened in this revision
+
+- Exclusions are exact literal repository-relative paths; glob metacharacters `*`, `?`, `[`, and `]` are rejected by both the schema and companion validator.
+- Exclusions use the same portable path-safety constraints as managed source and target paths.
+- An exclusion is rejected if it is equal to, an ancestor of, or a descendant of any managed target path (case-insensitive comparison).
+- Regression tests cover accepted literal exclusions, rejected glob patterns, and equal/parent/child overlaps with a managed destination.
+
+These checks remove ambiguous glob matching semantics and prevent an exclusion from silently negating or partially shadowing an explicitly managed destination.
+
+The test run does not validate GitHub API integration, repository write behavior, filesystem symlink resolution, or a live synchronization operation.
 
 ## Earlier revisions — historical evidence
 
-The candidate was subsequently extended to:
+Earlier candidate revisions had a 15-test run and then a 19-test run. Those results apply only to their respective earlier file revisions and are retained as historical evidence, not as the current result.
 
-- Reject malformed owner/repository identifiers containing `.` or `..` path segments and trailing-dot segments.
-- Reject unsafe exclusion patterns, including traversal.
-- Require exact literal `source_path` and `target_path` values; wildcard metacharacters `*`, `?`, `[` and `]` are rejected both by the JSON Schema pattern and companion validator.
-- Preserve glob syntax for exclusion patterns, subject to the validator's path-safety checks.
-- Add four regression test methods across the successive revisions for repository identifiers, exclusion patterns, literal managed paths, and accepted safe exclusion globs.
-
-The earlier 15-test run applies only to its earlier revision and is retained as historical evidence, not as the current result.
+The candidate was progressively extended to reject malformed repository identifiers, unsafe paths and exclusions, wildcard managed paths, and now wildcard exclusions plus exclusion/managed-destination overlap.
 
 Re-run from this directory:
 
@@ -68,4 +53,4 @@ python validate_manifest.py schema.json /path/to/manifest.json
 - Before a real file-application system exists, it must resolve paths against the target repository root, reject symlink escapes, re-read target state, stop on conflicts, and produce a reviewable diff before writing.
 - No sync execution, enrollment, CI workflow, token, GitHub App, or permission change was performed.
 
-**Acceptance:** Not accepted or locked. The latest candidate must pass its exact-branch regression tests and receive separate owner review before any migration or replacement of the active schema.
+**Acceptance:** Not accepted or locked. The latest candidate must receive separate owner review before any migration or replacement of the active schema.
