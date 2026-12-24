@@ -1,11 +1,21 @@
 # Draft 1.1.0 Validation Results
 
-**Status:** Exact-branch local validation completed successfully for the current 21-test suite. Owner review and acceptance are still required.  
+**Status:** The previous exact-branch 21-test baseline passed. Two regression tests and a last-applied version-ordering check have since been added; the updated 23-test candidate still requires a fresh exact-branch test run. Owner review and acceptance are still required.  
 **Schema dialect:** JSON Schema Draft 2020-12  
 **Validator dependency:** Python `jsonschema` 4.26.0 with `FormatChecker` enabled  
 **Execution:** Local/manual; no GitHub Actions workflow was added or run.
 
-## Latest revision — exact-branch validation completed
+## Previous validated revision — 21-test baseline
+
+The 21-test result below applies to the earlier exact file hashes listed in that section. It does not cover the latest validator and test-file revisions.
+
+## Latest change — validation pending
+
+- Added a cross-field rule: `last_applied.central_version` cannot be newer than the manifest's `central_standards_version`.
+- Added regression cases for a future applied version (rejected) and equal/older applied versions (accepted).
+- Updated exact branch file hashes have not yet been revalidated as a complete suite. A local syntax and three-case version-ordering smoke check passed, but this is not a substitute for the full suite.
+
+## Previous exact-branch validation — 21-test baseline
 
 The exact current branch files were fetched from GitHub and copied byte-for-byte into an isolated local test directory. Their Git blob hashes were recomputed locally and matched the GitHub blob SHAs:
 
