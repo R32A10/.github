@@ -62,12 +62,13 @@ def validate_manifest_data(manifest: dict, schema: dict) -> list[str]:
         repository = target["repository"]
         last_applied = target["last_applied"]
         if last_applied is not None:
-            applied_version = _version_tuple(last_applied["central_version"])
+            applied_version_text = last_applied["central_version"]
+            applied_version = _version_tuple(applied_version_text)
             if applied_version > current_version:
                 errors.append(
                     f"targets[{index}].last_applied.central_version: applied version "
-                    f"{last_applied[\"central_version\"]!r} is newer than current central "
-                    f"version {manifest[\"central_standards_version\"]!r}"
+                    f"{applied_version_text!r} is newer than current central "
+                    f"version {manifest['central_standards_version']!r}"
                 )
         if not _safe_repository_identifier(repository):
             errors.append(
