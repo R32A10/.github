@@ -5,7 +5,7 @@ This directory contains a **proposal only**. It does not replace the active root
 ## Contents
 
 - `schema.json`: Draft 2020-12 schema with conditional approval requirements and baseline relative-path constraints.
-- `validate_manifest.py`: Runtime validation for safe owner/repository identifiers, case-insensitive duplicate repositories, duplicate/overlapping managed target paths, and portable relative paths. Managed source/target paths and exclusions must be exact literal paths; wildcard syntax is rejected in all three fields. Exclusions that equal, contain, or are contained by a managed destination are rejected to avoid ambiguous ownership. It rejects traversal, absolute paths, ambiguous separators, Windows reserved device names, trailing dots/spaces in any segment, and `.git` metadata paths.
+- `validate_manifest.py`: Runtime validation for safe owner/repository identifiers, case-insensitive duplicate repositories, duplicate/overlapping managed target paths, and portable relative paths. Managed source/target paths and exclusions must be exact literal paths; wildcard syntax is rejected in all three fields. Exclusions that equal, contain, or are contained by a managed destination are rejected to avoid ambiguous ownership. It rejects traversal, absolute paths, ambiguous separators, Windows reserved device names, trailing dots/spaces in any segment, ASCII control characters (including DEL), and `.git` metadata paths.
 - `test_validate_manifest.py`: Positive and negative regression tests.
 
 ## Run locally
