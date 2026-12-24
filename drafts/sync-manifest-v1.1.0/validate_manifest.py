@@ -41,6 +41,11 @@ def _safe_repository_identifier(value: str) -> bool:
     )
 
 
+def _version_tuple(value: str) -> tuple[int, int, int]:
+    """Parse the stable MAJOR.MINOR.PATCH form accepted by the manifest schema."""
+    return tuple(int(part) for part in value.split("."))
+
+
 def validate_manifest_data(manifest: dict, schema: dict) -> list[str]:
     errors: list[str] = []
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
@@ -51,9 +56,19 @@ def validate_manifest_data(manifest: dict, schema: dict) -> list[str]:
     if errors:
         return errors
 
+    current_version = _version_tuple(manifest["central_standards_version"])
     seen_repositories: set[str] = set()
     for index, target in enumerate(manifest["targets"]):
         repository = target["repository"]
+        last_applied = target["last_applied"]
+        if last_applied is not None:
+            applied_version = _version_tuple(last_applied["central_version"])
+            if applied_version > current_version:
+                errors.append(
+                    f"targets[{index}].last_applied.central_version: applied version "
+                    f"{last_applied[\"central_version\"]!r} is newer than current central "
+                    f"version {manifest[\"central_standards_version\"]!r}"
+                )
         if not _safe_repository_identifier(repository):
             errors.append(
                 f"targets[{index}].repository: unsafe owner/repository identifier {repository!r}"
