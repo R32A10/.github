@@ -1,6 +1,6 @@
 # Draft 1.1.0 Validation Results
 
-**Status:** Exact-branch local validation completed successfully for the current 20-test suite. Owner review and acceptance are still required.  
+**Status:** Exact-branch local validation completed successfully for the current 21-test suite. Owner review and acceptance are still required.  
 **Schema dialect:** JSON Schema Draft 2020-12  
 **Validator dependency:** Python `jsonschema` 4.26.0 with `FormatChecker` enabled  
 **Execution:** Local/manual; no GitHub Actions workflow was added or run.
@@ -9,13 +9,13 @@
 
 The exact current branch files were fetched from GitHub and copied byte-for-byte into an isolated local test directory. Their Git blob hashes were recomputed locally and matched the GitHub blob SHAs:
 
-- `schema.json`: `99353bd1786021edfe086fcabffe2e4aea660dde`
+- `schema.json`: `0f4a39e73dbe806daf89469b8380244424b5854f`
 - `validate_manifest.py`: `c6653c7a562a68d1652f4cc0af45bb6ed04748f3`
-- `test_validate_manifest.py`: `7559ee238f4ec2e1e600b8775d7368fe72247413`
+- `test_validate_manifest.py`: `3575926d9e1ef1a8c745f6e80fe2f8fef99ac168`
 
 Executed against those hash-matched files:
 
-- `python -m unittest -v`: **20 tests passed; 0 failures**.
+- `python -m unittest -v`: **21 tests passed; 0 failures**.
 - Draft 2020-12 schema meta-validation: PASS.
 - Empty 1.1.0 manifest validation with `FormatChecker`: PASS.
 - CLI smoke test `python validate_manifest.py schema.json empty-manifest.json`: PASS.
@@ -24,9 +24,9 @@ Executed against those hash-matched files:
 ### Exclusion semantics hardened in this revision
 
 - Exclusions are exact literal repository-relative paths; glob metacharacters `*`, `?`, `[`, and `]` are rejected by both the schema and companion validator.
-- Exclusions use the same portable path-safety constraints as managed source and target paths.
+- Exclusions use the same portable path-safety constraints as managed source and target paths, including ASCII control characters and DEL.
 - An exclusion is rejected if it is equal to, an ancestor of, or a descendant of any managed target path (case-insensitive comparison).
-- Regression tests cover accepted literal exclusions, rejected glob patterns, and equal/parent/child overlaps with a managed destination.
+- Regression tests cover accepted literal exclusions, rejected glob patterns, equal/parent/child overlaps with a managed destination, and control-character rejection across all path fields.
 
 These checks remove ambiguous glob matching semantics and prevent an exclusion from silently negating or partially shadowing an explicitly managed destination.
 
