@@ -79,12 +79,36 @@ def validate_manifest_data(manifest: dict, schema: dict) -> list[str]:
                         f"unsafe repository-relative path {path!r}"
                     )
 
+        exclusion_paths: list[tuple[str, str]] = []
         for exclusion_index, exclusion in enumerate(target["exclusions"]):
+            if any(char in exclusion for char in "*?[]"):
+                errors.append(
+                    f"targets[{index}].exclusions[{exclusion_index}]: "
+                    f"wildcards are not allowed in literal exclusion paths {exclusion!r}"
+                )
+                continue
             if not _safe_repository_path(exclusion):
                 errors.append(
                     f"targets[{index}].exclusions[{exclusion_index}]: "
-                    f"unsafe repository-relative exclusion pattern {exclusion!r}"
+                    f"unsafe repository-relative exclusion path {exclusion!r}"
                 )
+                continue
+            exclusion_paths.append((exclusion.casefold(), exclusion))
+
+        # Exclusions may not equal, contain, or be contained by managed destinations.
+        for exclusion_key, exclusion in exclusion_paths:
+            for path_index, managed in enumerate(target["managed_paths"]):
+                target_path = managed["target_path"]
+                target_key = target_path.casefold()
+                if (
+                    exclusion_key == target_key
+                    or exclusion_key.startswith(target_key + "/")
+                    or target_key.startswith(exclusion_key + "/")
+                ):
+                    errors.append(
+                        f"targets[{index}].exclusions: exclusion {exclusion!r} overlaps "
+                        f"managed target path {target_path!r} at managed_paths[{path_index}]"
+                    )
 
         # Paths are compared only within the same repository.
         seen_target_paths: list[tuple[str, str]] = []
