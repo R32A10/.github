@@ -125,13 +125,13 @@ class ManifestValidationTests(unittest.TestCase):
 
     def test_ascii_control_characters_are_rejected_in_all_path_fields(self):
         for field in ("source_path", "target_path"):
-            for unsafe in ("docs/line\\nbreak.md", "docs/delete\\x7f.md"):
+            for unsafe in ("docs/line\nbreak.md", "docs/delete\x7f.md"):
                 with self.subTest(field=field, path=unsafe):
                     target = draft_target()
                     target["managed_paths"][0][field] = unsafe
                     self.assert_invalid(manifest(target))
 
-        for unsafe in ("docs/line\\nbreak.md", "docs/delete\\x7f.md"):
+        for unsafe in ("docs/line\nbreak.md", "docs/delete\x7f.md"):
             with self.subTest(exclusion=unsafe):
                 target = draft_target()
                 target["exclusions"] = [unsafe]
