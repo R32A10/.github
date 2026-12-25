@@ -1,10 +1,10 @@
 # Central Standards Version
 
-- Version: 0.3.0
-- Status: Registered manifest-schema draft; not declared locked.
-- Release type: Minor synchronization-governance addition.
-- Compatibility: No target repository is enrolled for synchronization.
-- Date: 2026-12-23
+- Version: 0.4.0
+- Status: Registered; generic Project Continuity & Handoff Template locked as a reusable central baseline.
+- Release type: Minor addition of a reusable documentation standard.
+- Compatibility: No target repository is enrolled for synchronization; adoption remains project-by-project and approval-based.
+- Date: 2026-12-25
 
 ## Versioning policy
 Use Semantic Versioning principles:
