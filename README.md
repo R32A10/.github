@@ -25,6 +25,7 @@ This repository does not replace project roadmaps, requirements, architecture, r
 - [GitHub workflow](GITHUB_WORKFLOW.md)
 - [Actions policy](ACTIONS_POLICY.md)
 - [AI instructions](AI_INSTRUCTIONS.md)
+- [Project continuity and handoff template](PROJECT_CONTINUITY_AND_HANDOFF_TEMPLATE.md) — reusable, project-neutral template for carrying context and resuming work across new conversations.
 - [Synchronization policy](SYNC_POLICY.md)
 - [GitHub special repository behavior](GITHUB_REPOSITORY_BEHAVIOR.md)
 - [Initial standards audit](AUDIT_REPORT.md)
@@ -37,6 +38,8 @@ This repository does not replace project roadmaps, requirements, architecture, r
 - [Changelog](CHANGELOG.md)
 
 ## Current status
-Central standards version 0.3.0 is registered. The manifest is empty, so no repository is enrolled. Synchronization has not been implemented. Adoption and implementation require explicit review and approval.
+Central standards version 0.4.0 is registered. The generic project continuity and handoff template is registered and locked as a reusable template. Lock applies only to the central template's current content; adoption and project-specific copies remain optional and require each project's own review and approval.
+
+The synchronization manifest is empty, so no repository is enrolled. Synchronization has not been implemented. Adoption and implementation require explicit review and approval.
 
 Draft is not approved. Registered is not automatically locked. Lock is permitted only after all acceptance criteria and required evidence are complete.
