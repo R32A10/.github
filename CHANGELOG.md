@@ -2,6 +2,14 @@
 
 All notable changes to the central R32A10 GitHub standards are recorded here.
 
+## [0.4.0] - 2026-12-25
+### Added
+- Reusable, project-neutral Project Continuity & Handoff Template for preserving context and resuming work across new conversations.
+
+### Clarified
+- The template is locked only as a central reusable baseline. Each project must customize, review, approve, and register its own independent copy.
+- Publishing the template does not enroll, synchronize, or modify any target repository.
+
 ## [0.3.0] - 2026-12-23
 ### Added
 - Draft JSON Schema for explicit synchronization target and path allowlisting.
